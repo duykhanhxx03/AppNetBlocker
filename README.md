@@ -2,6 +2,8 @@
 
 Chặn mạng của một ứng dụng Windows và của các tiến trình mà nó khởi chạy.
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 AppNetBlocker là tiện ích Windows chặn lưu lượng đi vào (Inbound), đi ra (Outbound) hoặc cả hai của ứng dụng bạn chọn.
 Chương trình thêm filter qua Windows Filtering Platform (WFP) từ user mode nên không phải cài driver. Giao diện viết
 bằng WinUI 3.
