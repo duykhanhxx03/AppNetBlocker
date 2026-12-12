@@ -1,0 +1,15 @@
+# build output
+/build/
+/out/
+*.old
+
+# Visual Studio / CMake
+.vs/
+CMakeSettings.json
+CMakeUserPresets.json
+*.user
+
+# editors and OS
+.vscode/
+Thumbs.db
+desktop.ini

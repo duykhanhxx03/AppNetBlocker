@@ -1,0 +1,10 @@
+* text=auto
+
+# Windows scripts must keep CRLF; the PowerShell scripts also carry a UTF-8 BOM
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+*.ico   binary
+*.winmd binary
+*.dll   binary
+*.lib   binary
