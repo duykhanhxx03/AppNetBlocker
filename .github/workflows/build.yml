@@ -13,7 +13,7 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # build.bat locates Visual Studio with vswhere, loads the x64 toolchain
       # and runs CMake + Ninja. The runner image ships all of them.
@@ -30,7 +30,7 @@ jobs:
 
       # The tests are not run here: they need administrator rights, a real
       # network and the Windows App Runtime, and they change firewall filters.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: AppNetBlocker-x64
           path: |
