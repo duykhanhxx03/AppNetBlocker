@@ -2,6 +2,7 @@
 
 Chặn mạng của một ứng dụng Windows và của các tiến trình mà nó khởi chạy.
 
+[![Build](https://github.com/duykhanhxx03/AppNetBlocker/actions/workflows/build.yml/badge.svg)](https://github.com/duykhanhxx03/AppNetBlocker/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 AppNetBlocker là tiện ích Windows chặn lưu lượng đi vào (Inbound), đi ra (Outbound) hoặc cả hai của ứng dụng bạn chọn.
@@ -148,7 +149,7 @@ third_party/     Metadata, header và bootstrapper của Windows App SDK
 
 ## Kiểm thử
 
-Dự án chưa có CI. Có hai script PowerShell kiểm thử trên bản build thật. Cả hai phải chạy bằng quyền Administrator,
+GitHub Actions build dự án ở mỗi lần push và pull request, rồi lưu file exe làm artifact. CI không chạy test, vì test cần quyền Administrator, mạng thật và thay đổi filter của tường lửa. Có hai script PowerShell để tự kiểm thử trên bản build thật. Cả hai phải chạy bằng quyền Administrator,
 làm việc trên bản sao `curl.exe` và `cmd.exe` trong `%TEMP%`, và tự xoá những gì đã tạo.
 
 | Script | Nội dung |

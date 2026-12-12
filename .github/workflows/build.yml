@@ -1,0 +1,39 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # build.bat locates Visual Studio with vswhere, loads the x64 toolchain
+      # and runs CMake + Ninja. The runner image ships all of them.
+      - name: Build
+        shell: cmd
+        run: build.bat
+
+      - name: Check the output
+        shell: pwsh
+        run: |
+          $files = 'build\AppNetBlocker.exe', 'build\Microsoft.WindowsAppRuntime.Bootstrap.dll'
+          foreach ($f in $files) { if (-not (Test-Path $f)) { throw "missing $f" } }
+          Get-Item $files | Select-Object Name, Length
+
+      # The tests are not run here: they need administrator rights, a real
+      # network and the Windows App Runtime, and they change firewall filters.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AppNetBlocker-x64
+          path: |
+            build/AppNetBlocker.exe
+            build/Microsoft.WindowsAppRuntime.Bootstrap.dll
+          if-no-files-found: error

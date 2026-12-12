@@ -2,6 +2,7 @@
 
 Block the network access of one Windows application and of the processes it starts.
 
+[![Build](https://github.com/duykhanhxx03/AppNetBlocker/actions/workflows/build.yml/badge.svg)](https://github.com/duykhanhxx03/AppNetBlocker/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 AppNetBlocker is a Windows utility that blocks inbound traffic, outbound traffic, or both for an application you
@@ -152,7 +153,7 @@ third_party/     Windows App SDK metadata, headers and bootstrapper
 
 ## Testing
 
-There is no CI. Two PowerShell scripts test a real build. Both have to run as administrator, work on copies of
+GitHub Actions builds the project on every push and pull request and keeps the executable as an artifact. CI does not run the tests, because they need administrator rights and a real network and they change firewall filters. Two PowerShell scripts test a real build by hand. Both have to run as administrator, work on copies of
 `curl.exe` and `cmd.exe` in `%TEMP%`, and remove what they created.
 
 | Script | What it covers |
