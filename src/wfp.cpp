@@ -9,6 +9,9 @@ static const GUID PROVIDER_KEY = { 0x6b1f6c0e, 0x3a52, 0x4d0b, { 0x9c, 0x41, 0x5
 static const GUID SUBLAYER_KEY = { 0x6b1f6c0e, 0x3a52, 0x4d0b, { 0x9c, 0x41, 0x52, 0x7e, 0x1d, 0x8a, 0x40, 0x12 } };
 
 static HANDLE g_engine = nullptr;
+static bool g_demo = false;
+
+void WfpSetDemo(bool on) { g_demo = on; }
 
 static const GUID* const ALL_LAYERS[4] = {
     &FWPM_LAYER_ALE_AUTH_CONNECT_V4, &FWPM_LAYER_ALE_AUTH_CONNECT_V6,
@@ -26,7 +29,7 @@ std::wstring ErrorText(DWORD err) {
 }
 
 DWORD WfpOpen() {
-    if (g_engine) return ERROR_SUCCESS;
+    if (g_demo || g_engine) return ERROR_SUCCESS;
     FWPM_SESSION0 session{};
     session.displayData.name = const_cast<wchar_t*>(L"AppNetBlocker");
     session.txnWaitTimeoutInMSec = 5000;
@@ -140,6 +143,7 @@ static DWORD AddBlock(const std::wstring& exe, int dir, bool allowLoopback, bool
 }
 
 void ApplyRule(Rule& r, bool persist) {
+    if (g_demo) { r.filterIds.clear(); r.lastError = 0; r.missing = 0; return; }
     if (!g_engine) { r.filterIds.clear(); r.lastError = ERROR_NOT_READY; return; }
 
     // Old filters are replaced inside one transaction so the app is never

@@ -10,6 +10,10 @@ bằng WinUI 3.
 
 English: [README.en.md](README.en.md)
 
+![Cửa sổ chính: danh sách ứng dụng bị chặn và thiết lập của ứng dụng đang chọn](docs/screenshots/main.png)
+
+![Hộp chọn ứng dụng đang chạy, có ô tìm kiếm](docs/screenshots/picker.png)
+
 ## Tính năng
 
 - Chọn ứng dụng từ danh sách chương trình đang chạy (chương trình có cửa sổ xếp trước, có ô tìm kiếm), hoặc duyệt tới
@@ -123,6 +127,7 @@ Nút đóng cửa sổ thu chương trình về khay hệ thống. "Thoát", tro
 | `--config <file>` | Dùng file cấu hình khác. Phiên bản khởi động kiểu này chạy song song với phiên bản thường. |
 | `--cleanup` | Gỡ mọi filter, provider và sublayer WFP cùng task khởi động, rồi thoát. |
 | `--quiet` | Dùng kèm `--cleanup` để không hiện hộp thông báo. |
+| `--demo` | Chỉ hiện giao diện: luật trông như đang áp dụng nhưng không filter nào được tạo. Dùng để chụp màn hình và làm giao diện. |
 
 Cấu hình lưu ở `%ProgramData%\AppNetBlocker\config.ini`.
 

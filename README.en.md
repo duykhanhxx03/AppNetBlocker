@@ -10,6 +10,10 @@ install. The interface is WinUI 3 and is currently in Vietnamese only.
 
 Tiếng Việt: [README.md](README.md)
 
+![Main window: the list of blocked applications and the settings of the selected one](docs/screenshots/main.png)
+
+![Picker for a running application, with a search box](docs/screenshots/picker.png)
+
 ## Features
 
 - Pick the application from a list of running programs (programs with a window come first, and the list is searchable),
@@ -127,6 +131,7 @@ The window's close button sends the program to the tray. "Thoát", in the window
 | `--config <file>` | Use another configuration file. An instance started this way runs alongside the normal one. |
 | `--cleanup` | Remove every filter, the WFP provider and sublayer, and the logon task, then exit. |
 | `--quiet` | With `--cleanup`, show no message box. |
+| `--demo` | Interface only: rules look applied but no filter is created. For screenshots and UI work. |
 
 The configuration is stored in `%ProgramData%\AppNetBlocker\config.ini`.
 

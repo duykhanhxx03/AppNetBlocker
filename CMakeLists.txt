@@ -20,15 +20,24 @@ configure_file(res/app.manifest.in ${CMAKE_BINARY_DIR}/app.manifest @ONLY)
 # cppwinrt.exe that ships in the Windows SDK, so they match its winrt/base.h.
 set(WASDK_DIR ${CMAKE_SOURCE_DIR}/third_party/windowsappsdk)
 set(WINRT_GEN_DIR ${CMAKE_BINARY_DIR}/winrt-gen)
+unset(CPPWINRT_EXE CACHE)   # follow the SDK that this configure run uses, not a cached one
 find_program(CPPWINRT_EXE cppwinrt HINTS "$ENV{WindowsSdkVerBinPath}/x64" REQUIRED)
-if(NOT EXISTS ${WINRT_GEN_DIR}/winrt/Microsoft.UI.Xaml.Controls.h)
+# Regenerate when the Windows SDK (and with it cppwinrt.exe) changes: headers
+# from another cppwinrt version do not compile against the SDK's base.h.
+set(WINRT_STAMP "")
+if(EXISTS ${WINRT_GEN_DIR}/generated-with.txt)
+  file(READ ${WINRT_GEN_DIR}/generated-with.txt WINRT_STAMP)
+endif()
+if(NOT WINRT_STAMP STREQUAL "${CPPWINRT_EXE}" OR NOT EXISTS ${WINRT_GEN_DIR}/winrt/Microsoft.UI.Xaml.Controls.h)
   message(STATUS "Generating C++/WinRT headers for the Windows App SDK")
+  file(REMOVE_RECURSE ${WINRT_GEN_DIR})
   execute_process(
     COMMAND ${CPPWINRT_EXE} -input ${WASDK_DIR}/winmd -reference sdk -output ${WINRT_GEN_DIR}
     RESULT_VARIABLE CPPWINRT_RESULT)
   if(NOT CPPWINRT_RESULT EQUAL 0)
     message(FATAL_ERROR "cppwinrt failed: ${CPPWINRT_RESULT}")
   endif()
+  file(WRITE ${WINRT_GEN_DIR}/generated-with.txt "${CPPWINRT_EXE}")
 endif()
 
 add_executable(AppNetBlocker WIN32

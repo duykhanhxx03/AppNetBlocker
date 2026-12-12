@@ -1219,6 +1219,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE, PWSTR, int) {
         if (!_wcsicmp(argv[i], L"--tray")) g_startHidden = true;
         else if (!_wcsicmp(argv[i], L"--cleanup")) cleanup = true;
         else if (!_wcsicmp(argv[i], L"--quiet")) quiet = true;
+        else if (!_wcsicmp(argv[i], L"--demo")) WfpSetDemo(true);     // interface only, for screenshots and UI work
         else if (!_wcsicmp(argv[i], L"--config") && i + 1 < argc) g_cfgPath = argv[++i];
     }
     if (argv) LocalFree(argv);

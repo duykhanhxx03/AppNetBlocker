@@ -61,6 +61,7 @@ inline bool ChildQualifies(const Rule& r, const std::wstring& child) {
 
 // ---------------------------------------------------------------- wfp.cpp
 
+void  WfpSetDemo(bool on);                     // demo mode: rules look applied, the firewall is never touched
 DWORD WfpOpen();                               // open engine, register provider + sublayer
 void  WfpClose();
 void  WfpDeleteAllOurs();                      // remove every filter owned by this app
